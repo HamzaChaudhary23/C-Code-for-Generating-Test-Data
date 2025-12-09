@@ -1,0 +1,81 @@
+#include <iostream>
+using namespace std;
+
+// ---- Linear Search ----
+int linearSearch(int arr[], int size, int target) {
+    for (int i = 0; i < size; i++)
+        if (arr[i] == target)
+            return i;          // found
+    return -1;                 // not found
+}
+
+// ---- Binary Search (array must be sorted) ----
+int binarySearch(int arr[], int size, int target) {
+    int left = 0, right = size - 1;
+    while (left <= right) {
+        int mid = (left + right) / 2;
+
+        if (arr[mid] == target) return mid;       // found
+        else if (target < arr[mid]) right = mid - 1;
+        else left = mid + 1;
+    }
+    return -1;                                    // not found
+}
+
+int main() {
+    // Test case 1: small list, target in middle
+    int arr1[] = {1, 3, 5, 7, 9};
+    int n1 = 5;
+    int target1 = 5;
+
+    // Test case 2: small list, target at beginning
+    int arr2[] = {2, 4, 6, 8, 10};
+    int n2 = 5;
+    int target2 = 2;
+
+    // Test case 3: small list, target at end
+    int arr3[] = {2, 4, 6, 8, 10};
+    int n3 = 5;
+    int target3 = 10;
+
+    // Test case 4: target not in list
+    int arr4[] = {1, 4, 7, 10, 13};
+    int n4 = 5;
+    int target4 = 5;  // not present
+
+    // Test case 5: single-element list (found)
+    int arr5[] = {7};
+    int n5 = 1;
+    int target5 = 7;
+
+    // Test case 6: bigger list
+    int arr6[] = {3, 6, 9, 12, 15, 18, 21, 24, 27, 30};
+    int n6 = 10;
+    int target6 = 21;
+
+    cout << "Test 1 (target 5):\n";
+    cout << "  Linear:  " << linearSearch(arr1, n1, target1) << "\n";
+    cout << "  Binary:  " << binarySearch(arr1, n1, target1) << "\n\n";
+
+    cout << "Test 2 (target 2):\n";
+    cout << "  Linear:  " << linearSearch(arr2, n2, target2) << "\n";
+    cout << "  Binary:  " << binarySearch(arr2, n2, target2) << "\n\n";
+
+    cout << "Test 3 (target 10):\n";
+    cout << "  Linear:  " << linearSearch(arr3, n3, target3) << "\n";
+    cout << "  Binary:  " << binarySearch(arr3, n3, target3) << "\n\n";
+
+    cout << "Test 4 (target 5, not in list):\n";
+    cout << "  Linear:  " << linearSearch(arr4, n4, target4) << "\n";
+    cout << "  Binary:  " << binarySearch(arr4, n4, target4) << "\n\n";
+
+    cout << "Test 5 (single element, target 7):\n";
+    cout << "  Linear:  " << linearSearch(arr5, n5, target5) << "\n";
+    cout << "  Binary:  " << binarySearch(arr5, n5, target5) << "\n\n";
+
+    cout << "Test 6 (bigger list, target 21):\n";
+    cout << "  Linear:  " << linearSearch(arr6, n6, target6) << "\n";
+    cout << "  Binary:  " << binarySearch(arr6, n6, target6) << "\n\n";
+
+    return 0;
+}
